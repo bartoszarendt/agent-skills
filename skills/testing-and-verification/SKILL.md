@@ -37,6 +37,9 @@ configuration. Identify the cheapest relevant checks and required gates.
 Do not assume a package manager, runner, or full-suite command.
 
 Confirm that the runner discovers the intended cases and that assertions execute.
+For a claim about each item of a collection, such as a replay or a cohort,
+confirm that at least one relevant item reached the assertion; an empty
+collection is the right input only where emptiness is the behavior tested.
 A substitute for the project's own command, such as a compiler run at the root
 of a project that builds from references, shows only what it reached: confirm
 it reaches the intended files or stages, or use the project's command. When you

@@ -63,9 +63,13 @@ depends on the work:
 - **Operations:** changes applied to live systems, current system state,
   monitoring in progress, and the rollback path.
 
-Record checks already run, their results, and the state they covered. Re-run a
-check only when later changes could invalidate it or a required gate needs
-current proof. Label unverified recollections and stale results explicitly.
+Where the record promises a runnable action, such as a command for the recipient
+to try, run it as written from the checkout, inputs and prerequisites the
+recipient will have, where that is authorized and practical; otherwise say it is
+unverified and what it needs. Record checks already run, their results, and the
+state they covered. Re-run a check only when later changes could invalidate it
+or a required gate needs current proof. Label unverified recollections and stale
+results explicitly.
 
 ## Preserve what matters
 

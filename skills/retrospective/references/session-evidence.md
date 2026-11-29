@@ -57,9 +57,12 @@ it did differently. For each difference, find whether the other run considered
 it and what became of it.
 
 Check what the agents could do before judging what they chose: each run's
-effective model, the tools a delegate actually had, and its run limit. State a
-capability finding for the version and configuration checked; another
-configuration of the same tool can behave differently.
+effective model, the tools a delegate actually had, and its run limit. Where a
+run's model differs from the project's configuration, find where and when it was
+set, such as a setting local to one machine or one changed during the session,
+before calling it drift. State a capability finding for the version and
+configuration checked; another configuration of the same tool can behave
+differently.
 
 ## Divide and verify
 

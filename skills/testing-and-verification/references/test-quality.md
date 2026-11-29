@@ -40,7 +40,9 @@ processes at once.
 
 Use isolated resources and failure-safe cleanup for handles, servers,
 transactions, files, listeners, and subscriptions. Do not run shared mutable
-fixtures in parallel unless their isolation permits it.
+fixtures in parallel unless their isolation permits it. When selected cases or
+projects share mutable state, such as a seeded record, exercise the smallest
+sequence that writes it and later reads it within the same fixture lifetime.
 
 ## Flakes
 
