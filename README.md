@@ -103,7 +103,7 @@ several of these skills.
 |---|---|
 | [documentation-and-adrs](skills/documentation-and-adrs/) | Keeping documentation accurate and recording consequential rationale. |
 | [handoff](skills/handoff/) | Transferring or resuming any kind of work with its state, decisions, authorization, and next actions. |
-| [agent-delegation](skills/agent-delegation/) | Running tasks in a separate Claude Code, Codex, OpenCode, or Pi CLI process and verifying the result. |
+| [agent-delegation](skills/agent-delegation/) | Running tasks in a separate Claude Code, Codex, OpenCode, Pi, or Antigravity CLI process and verifying the result. |
 | [agent-instructions](skills/agent-instructions/) | Writing clear, scoped agent guidance and checking how its rules interact. |
 | [retrospective](skills/retrospective/) | Learning from completed or stopped agent work, retaining effective practices, and recommending improvements supported by evidence. |
 | [resource-cleanup](skills/resource-cleanup/) | Naming the files, worktrees, databases, containers and images work creates so they can be traced, and removing what is no longer needed when the work ends. |

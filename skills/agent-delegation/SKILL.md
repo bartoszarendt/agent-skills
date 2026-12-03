@@ -1,6 +1,6 @@
 ---
 name: agent-delegation
-description: Delegate a bounded implementation, review, diagnosis, or research task to a separate agent CLI process (Claude Code, Codex, OpenCode, or Pi), then monitor the run and verify its result. Use when the user asks for work or a second opinion from another agent, model, or named CLI in a separate session, or when project instructions or configuration route a kind of work to another agent CLI.
+description: Delegate a bounded implementation, review, diagnosis, or research task to a separate agent CLI process (Claude Code, Codex, OpenCode, Pi, or Antigravity CLI), then monitor the run and verify its result. Use when the user asks for work or a second opinion from another agent, model, or named CLI in a separate session, or when project instructions or configuration route a kind of work to another agent CLI.
 ---
 
 # Agent Delegation
@@ -15,11 +15,10 @@ review, and the report to the user.
 | Codex (`codex`) | [codex.md](references/codex.md) | Sandbox modes `read-only` and `workspace-write` for commands; integrations such as MCP have separate controls |
 | OpenCode (`opencode`) | [opencode.md](references/opencode.md) | Agent permission rules; no sandbox |
 | Pi (`pi`) | [pi.md](references/pi.md) | Tool allowlist only; no sandbox or permission modes |
+| Antigravity CLI (`agy`) | [agy.md](references/agy.md) | Tool permission rules and, where supported, a terminal sandbox for shell commands |
 
-Read the reference for the selected CLI before the first run. Do not load the others.
-Cursor Agent and GitHub Copilot CLI are not covered yet. If the user names a CLI
-outside this table, say so and proceed only if the user wants to rely on that
-CLI's own documentation.
+Read only the selected CLI's reference before the first run. If the user names
+an unlisted CLI, say so and proceed only if they want to use its documentation.
 
 ## Scope
 
