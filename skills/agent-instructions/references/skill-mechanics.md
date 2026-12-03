@@ -1,17 +1,17 @@
 # Portable skill mechanics
 
-Use these conventions for a skill distributed independently across agent hosts.
-Follow stricter repository requirements where they apply.
+Use these defaults for a skill distributed independently across agent hosts.
+Follow the target project's authoring rules and the skill format it uses.
 
 ## Identity and description
 
 Use a lowercase hyphenated name of at most 64 characters, matching the directory.
 Choose a topic name that describes the work, without a persona or persistent mode.
 
-For this collection, frontmatter contains only `name` and `description`.
-Keep the description within 1024 characters and include both capability and
-applicability. Other specifications or hosts may permit more fields; those are
-outside this collection's format.
+Start with `name` and `description`. For the Agent Skills format, keep the
+description within 1024 characters and include both capability and
+applicability. Add optional fields, such as `license` or `compatibility`, when
+the format and target project support them and they serve a purpose.
 
 Some hosts show only the start of a description in their catalog, such as its
 first 500 characters, and choose a skill from that alone. Put the capability
@@ -51,8 +51,8 @@ capability helps, explain the fallback when the environment does not support it.
 
 ## References and independence
 
-Keep essential guidance in `SKILL.md`, at or below the collection's 250-line limit.
-Put substantial conditional detail in `references/`, one level deep.
+Keep essential guidance in `SKILL.md` within the target project's line budget,
+where it has one. Put substantial conditional detail in `references/`.
 
 Link each reference from the main file using a relative path and explain when
 to read it. Do not require another skill, an external shared instruction file,
@@ -62,16 +62,15 @@ Use references for topic-specific depth, not to hide universal requirements.
 Avoid duplicate explanations within the directory; preserve enough local context
 for the skill to work when copied alone.
 
-Keep origin links, collection names, and reviewed revision identifiers out of
-authored guidance and descriptions. Include any license and notice files required
-to travel with the installed skill. Do not put license metadata in this
-collection's frontmatter.
+Keep origin and revision details with the project's provenance records unless
+the skill needs them to work. Include any license and notice files required to
+travel with the installed skill.
 
 ## Checks
 
-Validate names, descriptions, frontmatter, line budgets, links, and
-required notices using the repository's checks. Inspect actual references to
-other skills; ordinary use of a topic word is not a dependency.
+Validate names, descriptions, frontmatter, applicable line budgets, links, and
+required notices. Use the target repository's checks where available. Inspect
+actual references to other skills; ordinary use of a topic word is not a dependency.
 
 Assess behavior separately with realistic scenarios. Structural validity cannot
 prove that an instruction preserves intent, applies proportionate effort, or

@@ -38,6 +38,9 @@ CLI supports `--settings <path>`. Preserve existing restrictions when layering
 settings. Use existing verified rules or an isolated environment if a per-run
 override is unavailable.
 
+In headless mode, an action that requires interactive approval is denied.
+Inspect stderr and tool events because a denial can leave the exit status at 0.
+
 ```json
 {
   "agentMode": "",
@@ -66,13 +69,34 @@ approval option and must never be used to achieve read-only access.
 ## Write run
 
 Use an authorized permission configuration that covers the intended edits and
-the exact project checks. `--mode=accept-edits` allows workspace edits but
-commands may still need a scoped grant. Auto mode depends on the installed
-version, account, and terminal sandbox. Use it only when its effective scope
-fits the authorization. Avoid adding workspace roots to solve permission
-denials. On Windows, verify command matching with the actual executable path
-and arguments, especially for executables under a path with spaces. Treat a
-headless denial as a blocker for the action it prevented.
+the exact project checks. `accept-edits` approves edits inside the workspace.
+Use the brief to limit the delegate to the requested files. Grant each check
+command separately. For example, when the authorized scope is editing a fixture
+and checking its diff, use this per-run `permissions.json` with the launch
+example below. This allowed the edit and exact command in a disposable Git
+workspace on Windows with `agy` 1.5.23.
+
+```json
+{
+  "agentMode": "accept-edits",
+  "toolPermission": "request-review",
+  "permissions": {
+    "allow": ["command(git diff --check -- check.txt)"],
+    "deny": ["mcp(*)", "read_url(*)", "execute_url(*)"]
+  }
+}
+```
+
+Substitute the approved command and preserve existing restrictions. A matching
+deny or ask rule takes precedence over an allow rule. Verify how the installed
+CLI combines per-run settings with existing rules. On Windows, check matching
+against the actual command line, especially for executables in paths with spaces.
+
+For shell confinement, verify that the terminal sandbox is active on the installed
+CLI and host. Use a separate isolation boundary when the task requires enforced
+confinement and the available sandbox or loaded hooks and integrations make it
+uncertain. Auto mode depends on the installed version, account, and terminal
+sandbox. Use it only when its effective scope fits the authorization.
 [Execution modes](https://antigravity.google/docs/cli/modes) ·
 [Windows permission report](https://github.com/google-antigravity/antigravity-cli/issues/614)
 
@@ -85,10 +109,9 @@ then close the input stream. Use both `stream-json` flags and omit `-p`.
 Apply the timeout and process monitoring described in the main skill.
 
 PowerShell 7 example, from the workspace. Set `$RunDir` to the prepared run
-directory. This example uses the read-only settings above saved as
-`permissions.json`. For an authorized write run, use its effective permission
-options in `$AgyOptions` instead. Include any model, effort, and agent options
-in `$AgyOptions`.
+directory. Save the settings for the intended permission level as
+`permissions.json`. Include any model, effort, and agent options in
+`$AgyOptions`.
 
 ```powershell
 $BriefFile = Join-Path $RunDir 'brief.md'
@@ -97,14 +120,21 @@ $AgyTarget = @('--new-project', '--add-dir', (Get-Location).ProviderPath)
 $AgyOptions = @('--settings', (Join-Path $RunDir 'permissions.json'))
 
 & {
-    $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    $Utf8 = [System.Text.UTF8Encoding]::new($false)
+    $PreviousConsoleEncoding = [Console]::OutputEncoding
     $PSNativeCommandUseErrorActionPreference = $false
     $Brief = Get-Content -LiteralPath $BriefFile -Raw -Encoding utf8 -ErrorAction Stop
     $Message = @{ event = 'user'; message = @{ content = $Brief } } |
         ConvertTo-Json -Compress -Depth 4
-    $Message | agy @AgyTarget @AgyOptions --input-format stream-json --output-format stream-json `
-        > (Join-Path $RunDir "events$RunSuffix.jsonl") 2> (Join-Path $RunDir "stderr$RunSuffix.txt")
-    $LASTEXITCODE | Set-Content -LiteralPath (Join-Path $RunDir "exit$RunSuffix.txt")
+    try {
+        [Console]::OutputEncoding = $Utf8
+        $OutputEncoding = $Utf8
+        $Message | agy @AgyTarget @AgyOptions --input-format stream-json --output-format stream-json `
+            > (Join-Path $RunDir "events$RunSuffix.jsonl") 2> (Join-Path $RunDir "stderr$RunSuffix.txt")
+        $LASTEXITCODE | Set-Content -LiteralPath (Join-Path $RunDir "exit$RunSuffix.txt")
+    } finally {
+        [Console]::OutputEncoding = $PreviousConsoleEncoding
+    }
 }
 ```
 
@@ -115,14 +145,20 @@ and save stdout, stderr, and the native exit status separately.
 
 ## Output and resume
 
-- `init` carries `conversation_id`, `init.cwd`, available tools, and reported
-  permission mode. Use the same ID to identify the final `result`.
-- `step_update` shows progress and tool outcomes. Inspect tool errors and
-  stderr for permission denials, including denials of required checks.
-- Use `result.response` as the report. Require process exit with status 0, a
-  matching terminal `result` with `result.status` equal to `SUCCESS`, a report,
-  and no unresolved error that prevented the work. A denied tool can leave the
-  process exit status at 0. Check the result against the workspace and brief.
+- Each JSON line has a top-level `event` field. For `event: init`, record
+  `conversation_id` and check `init.cwd`, `init.tools`, and `init.permission_mode`
+  against the intended run. Tool availability by itself does not establish permission.
+- For `event: step_update`, inspect `step_update.tool_info.error` and stderr
+  for failures, including denials of required checks.
+- Check stderr before accepting a result. In `agy` 1.5.23, a print timeout
+  reported `AGY_ERROR` with reason `print_timeout` and returned a partial report
+  even though the process exited 0 and `result.status` was `SUCCESS`. Treat a
+  timeout diagnostic as incomplete and preserve the partial response and
+  interruption record.
+- Otherwise require exit 0 and a terminal `event: result` with the recorded ID
+  in `result.conversation_id`, `result.status` equal to `SUCCESS`, a report in
+  `result.response`, and no unresolved error that prevented the work. Check the
+  report against the workspace and brief.
 - For a follow-up, replace `$AgyTarget` with
   `@('--conversation', $ConversationId)` using the recorded ID, point
   `$BriefFile` to the follow-up brief, and set `$RunSuffix` to `'-2'` or another

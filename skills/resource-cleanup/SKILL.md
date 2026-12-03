@@ -10,7 +10,8 @@ worktrees, branches, test databases, containers, volumes, images, caches and
 running processes. Each was needed once. Later nobody can tell what it was for
 or whether it may go, so it stays and the machine runs out of space. Name what
 you create so a later reader can trace it, remove it when its job ends, and
-sweep what is left when the work closes.
+account for what is left when the work closes. For a request to inspect
+resources or disk use, report what you find and propose any removal.
 
 ## Name what you create
 
@@ -46,8 +47,8 @@ identity so that a failure part-way still leaves it traceable:
 
 ## Remove when its job ends
 
-Before a step, a round of work or a delegated run returns, remove what it
-created that no later step needs, and stop what it started. Name each thing you
+Before a step, a round of work or a delegated run returns, remove its disposable
+resources that no later step needs, and stop what it started. Name each thing you
 keep, with its purpose and when it can go. A failure is no exception: remove
 what the failed attempt left, after saving the output that shows the failure.
 Where the work temporarily redirected something that existed before, such as a
@@ -55,15 +56,15 @@ route, a configuration or a service, restore it and check that it works before
 stopping what the work started for it, on failure as well as success; if the
 restoration fails, say so and keep what is needed to recover.
 
-## Sweep when the work closes
+## Inventory and authorized sweep
 
 ### Bound the sweep
 
-The sweep covers what the project's work created, in this session or an earlier
-one, on this machine, and on another only where the request or the project's
-instructions name it: being able to reach a machine does not authorize cleaning
-it. Other projects' resources, shared services, and caches several projects use
-are outside it, even when they look idle.
+Include resources from earlier work in an inventory when relevant. Remove them
+only when the user's request or standing instructions cover earlier work.
+Limit the sweep to this machine unless the request or standing instructions
+name another machine.
+Keep other projects' resources, shared services, and caches several projects use.
 
 When a review of the work, such as a retrospective, will read run output,
 scratch or worktrees, let it finish reading first, or exclude what it reads.
@@ -85,7 +86,7 @@ age and what you can tell about its origin. Check the ones that apply:
 - processes and listening ports the work started;
 - backups and exports the work made.
 
-Measure the space the inventory covers before removing anything.
+Measure the space the inventory covers when disk usage matters to the request.
 
 ### Attribute each item
 
@@ -144,8 +145,8 @@ removal of another project's resources.
   Then remove a clean worktree with `git worktree remove`, run from outside it,
   never by deleting its folder. It refuses one with uncommitted changes, which
   is kept; the ask lists the files that exist only there.
-- Delete a branch only when it is merged or the user agrees; a stash is the
-  user's unless the work created it.
+- Verify ownership before deleting a branch. Delete it only when it is merged
+  or the user agrees. Treat a stash as the user's unless the work created it.
 - Before dropping a database, confirm the server and the database name are the
   ones you mean. Back up data that cannot be rebuilt before you remove it, when
   the user agrees to removing it.
@@ -156,7 +157,7 @@ removal of another project's resources.
 
 List each kind again and confirm that what you removed is gone, then strike
 its line in the note file. A pattern that missed a file leaves it in place.
-Measure the space again.
+If you measured disk usage before removal, measure it again.
 
 Report what was removed with the space it freed, and what was kept, with why
 and when it can go. Write the kept items where the project keeps facts about
@@ -167,12 +168,12 @@ same inventory again.
 
 - [ ] Resources created during the work carry its id in their names or labels, and no volume is anonymous.
 - [ ] Each step removed what it created and no later step needed, and named what it kept.
-- [ ] The sweep covered the project's resources from earlier sessions, and nothing of another project or a shared cache.
+- [ ] Any sweep stayed within authorized resources, sessions, and machines and excluded shared resources.
 - [ ] A review that reads the material finished reading before anything it uses was removed.
 - [ ] Every removed item was shown, beyond its name, to come from finished work, was unused, and could be rebuilt, or the user agreed to its removal.
-- [ ] Only machines the request or the project's instructions named were cleaned.
+- [ ] Any cleanup on another machine was within the scope of the request or standing instructions.
 - [ ] Removal used exact identifiers and resolved paths below the intended area, and links inside deleted folders were removed before their containers.
 - [ ] Each removed worktree was the work's own, and a branch, tag or bundle holds its commits.
 - [ ] Substantial resources were noted before they were created, and their lines struck once removal was confirmed.
-- [ ] A second listing showed the removed items gone, and space was measured before and after.
+- [ ] A second listing showed any removed items gone. When disk usage mattered, space was measured before and after.
 - [ ] Kept items are recorded with their purpose and when they can go.
