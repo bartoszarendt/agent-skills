@@ -51,6 +51,14 @@ check, confirm its required inputs are available and usable where it will run,
 such as an environment variable another checkout's ignored files supply, a
 service, or data, keeping any absence the check is meant to exercise. Supply a
 missing one within scope, or report the check as unrun.
+
+Before setup or a check can overwrite state, consume a single-use approval or
+produce costly acceptance evidence, verify the effective target and runtime
+mode against the governing requirement. Check any child that resolves its own
+configuration. If switching fails or the target or mode is uncertain or wrong,
+stop before the dependent operation. Where practical, make the launcher refuse
+to proceed so a failed switch cannot leave it using the previous target.
+
 Zero tests, unexpected skips, missing services, and incomplete runs do not
 establish success. Read a case's status from a structured result, such as a
 JUnit or JSON report, with a parser for its format, finding the exact case; if
@@ -120,6 +128,13 @@ remains unverified for the original.
 Test observable outcomes and stable contracts. Exact text, call counts, database
 state, or snapshots can be appropriate when that is the contract at risk.
 Avoid freezing private structure merely because it is convenient to assert.
+
+For a consequential outcome, identify a plausible wrong result that would
+look successful. Check the relationship that distinguishes it, such as whether
+a comparison shows the exact offers selected earlier, in order if required.
+For a correction, identify the guarantee the change could displace and check
+the nearest case that must still behave differently, such as a missing record
+versus a failed read. Reuse existing evidence where it distinguishes them.
 
 ## Apply test-first work where useful
 
@@ -201,6 +216,11 @@ to falsify each materially different class. Name the cases left ambiguous or
 unmatched. A configured limit, such as a call ceiling, is not the usage it
 allowed.
 
+If a conclusion depends on a breakdown, independently group the source records
+and compare each consequential category with the figures in the final report.
+Moving a row between categories leaves the grand total unchanged. If you lack
+the source, identify the breakdown as unverified and limit the claim.
+
 Run focused checks first. Expand for demonstrated risk or project requirements.
 When deciding which checks a change affects, count untracked and uncommitted
 files as changed, not only committed ones.
@@ -211,11 +231,12 @@ Repeat after edits that could invalidate evidence, not simply for reassurance.
 - [ ] Each added test protects a named consequential risk absent from existing coverage.
 - [ ] The selected layer and environment exercise the behavior being claimed, where it runs; where loading or wiring could fail, a check reaches a consumer's first operation through the shipped entry point.
 - [ ] The reported result identifies the candidate and relevant environment, and where a comparison turns on version, the code that executed; it distinguishes setup from repairs and accounts for shared resources the check could change.
-- [ ] Expectations are independent, a claimed guard is shown to have decided the result, and valid protection was preserved.
+- [ ] Expectations are independent, claimed guards decided the result, and checks distinguish plausible wrong outcomes and protect affected guarantees.
+- [ ] Before risking an overwrite, spending a single-use approval or running costly acceptance checks, the effective target and mode were verified, including independently configured children.
 - [ ] A costly check ran only after its required inputs were confirmed usable where it ran, or it is reported unrun.
 - [ ] Cases execute, handle async work, and clean up owned resources.
 - [ ] Relevant final-state checks and required gates ran, or gaps are explicit.
-- [ ] A figure or class derived from another tool's output was checked against that tool: intended join cardinality, totals over the stated population, real examples that try to falsify each class, unmatched cases named.
+- [ ] Derived figures and classes were checked against the source, including join cardinality, totals, real examples challenging each class and unmatched cases. Decisive breakdowns match an independent grouping or are identified as unverified.
 - [ ] Reruns followed the conclusions a change could affect, including through what observes or judges, and reuse was justified.
 - [ ] For a changed shape, consumers were traced across the repository; before an expensive assembled run, original and added acceptance observations were mapped to planned assertions or manual observations, and completed proof and remaining gaps are explicit.
 - [ ] The report distinguishes passing, failing, skipped, and unexecuted checks.

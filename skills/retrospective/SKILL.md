@@ -99,7 +99,10 @@ under the same definitions over complete periods, and were not selected by the
 outcome being compared, such as sessions opened to rescue work that had already
 gone wrong. Otherwise compare the kinds of events, or state why the rates differ
 in meaning. Recompute a figure that drives a recommendation by a second route
-where practical.
+where practical. When the breakdown matters, independently group the source
+records and check each consequential category against the final wording and
+tables. A correct grand total can hide a misclassified group. If the source
+is unavailable, label the breakdown as reported and qualify the conclusion.
 
 Prioritize recurring problems and serious isolated incidents. Where earlier
 reviews of the same project or work are kept, read them and say which causes
@@ -224,7 +227,7 @@ A retrospective does not accept a result or override an existing review verdict.
 - [ ] The review stayed within the requested work, evidence, and time boundaries.
 - [ ] Observations, explanations, measurements, and uncertainties are distinct.
 - [ ] Pivotal recommendations, constraints, and decisions were traced from their source to the next action; conclusions rest on passages read in full, not extracts or truncated output, and accessible gaps that could change them were closed.
-- [ ] Counts state what they measure and their base, each event counts once, and compared groups are comparable or their differences are stated.
+- [ ] Counts state their measure and base, events count once, and comparisons state material differences. Decisive breakdowns match independently grouped sources or are identified as unverified.
 - [ ] Material findings have sources, and existing mechanisms were considered.
 - [ ] The user's corrections in the period were explained, and a proposal restoring a corrected practice is marked as the user's call.
 - [ ] Earlier reviews of the same work, where kept, were checked for recurring causes, each supported by evidence from the current work.
