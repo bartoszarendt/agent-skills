@@ -67,6 +67,9 @@ safe defaults, and removal or recovery conditions.
 ## Implement the smallest sufficient solution
 
 - Check whether the requested behavior already exists before adding another path.
+  When new behavior must agree with an existing operation, first check whether
+  you can reuse that operation, its parser or its unit of work directly.
+  A second implementation must stay in agreement as the original evolves.
 - Before introducing a new mechanism, look at existing project code, the standard
   library, platform capabilities such as native controls or database
   constraints, and installed dependencies. Choose among suitable options by

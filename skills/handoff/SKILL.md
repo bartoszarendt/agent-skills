@@ -71,6 +71,11 @@ state they covered. Re-run a check only when later changes could invalidate it
 or a required gate needs current proof. Label unverified recollections and stale
 results explicitly.
 
+After an interrupted run, inspect known outputs within the permitted scope,
+including ignored logs and partial findings. If inspection is incomplete,
+say what remains unknown and where to check on resume before repeating work.
+Keep partial observations distinct from a completed review or verdict.
+
 ## Preserve what matters
 
 Start with when the record was written, by whom or what, and the revision or

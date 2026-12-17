@@ -59,12 +59,9 @@ to shrink the plan; present a narrower option as a choice with its trade-off.
 A brief ordered plan for one feature:
 
 ```markdown
-1. Add the digest frequency setting to the existing settings schema with its
-   default. Check: schema cases cover the default.
-2. Persist it through the current preferences store. Check: a saved value
-   survives reload.
-3. Expose it on the notification settings screen. Check: changing it in the
-   UI updates the stored value.
+1. Add digest frequency to the settings schema and check its default.
+2. Save it in the preferences store and verify it survives reload.
+3. Change it on the notification screen and check the stored value.
 ```
 
 Follow the project's existing format and source of truth: inspect applicable
@@ -119,12 +116,12 @@ benefit. Identifying parallel work authorizes no agents or external processes.
 Include restructuring a coherent solution needs; separate it only where that
 makes review or verification materially easier.
 
-For each task, state the following; in a brief outline, one line can carry them:
-
-- the result and why it matters;
-- dependencies that actually block it;
-- observable acceptance criteria;
-- the evidence that would establish success.
+For each task, state the result, why it matters, blocking dependencies,
+observable acceptance criteria and evidence of success. One line may suffice.
+For consequential criteria, check that the reference behavior is defined
+and that the planned observation can establish the promise with inputs available
+at that step. Resolve gaps before dependent work. Bring any proposed change
+to a commitment to the person who made it.
 
 Use exact commands when known and useful. If commands depend on later discovery,
 state the required scenario and outcome, and identify who will resolve execution

@@ -5,9 +5,7 @@ description: Delegate a bounded implementation, review, diagnosis, or research t
 
 # Agent Delegation
 
-Run a task in a separate agent CLI process and evaluate what it produced. The
-delegating agent remains responsible for the brief, the process lifecycle, the
-review, and the report to the user.
+You own the brief, the CLI run, the review and the report to the user.
 
 | CLI | Reference | What the CLI enforces |
 |---|---|---|
@@ -146,6 +144,7 @@ or a sound approach, and update the brief with it or the way to obtain it.
 
 ## Run
 
+- When responsible for a recommendation, form your view before reading a second opinion.
 - Deliver the brief through stdin or a file, never as a command-line argument.
 - Launch from the workspace with the reference's command. Redirect stdout and
   stderr into the run directory, and parse or print the output only from those files, read as UTF-8. Record the exit status of every run, including resumed runs, and of any script that collects the output apart from the delegate's: a collector that fails printing a result, as one can through a console's code page on Windows, leaves the delegate's exit status unchanged, and the run is not complete until its result is recovered from the saved files and meets the success conditions below.
@@ -190,6 +189,8 @@ or a sound approach, and update the brief with it or the way to obtain it.
 
 ## Review
 
+- Reconcile the two views and any new evidence into one recommendation when
+  called for. Explain any change in your view and why you rejected any conditions.
 - Compare the final state with the recorded starting state: new, modified,
   deleted, staged, and untracked files, including changes to material that was
   already dirty or staged.

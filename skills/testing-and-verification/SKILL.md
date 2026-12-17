@@ -117,6 +117,12 @@ integration boundary, feed the check what the producer actually emits: a fixture
 that supplies or rewrites those values can pass while the real pair fails, so
 state any transformation it makes.
 
+When a check needs human participation, give the smallest necessary action,
+what it reads or changes, the expected observation and what to report on
+success or failure. Where practical, test the instructions as delivered,
+including any copy or paste step. Say whether a retry is safe or
+which effects to check first. Respect any limit on attempts.
+
 A disposable copy does not by itself isolate processes or external resources;
 check what the execution environment isolates. When a check can change shared
 resources, isolate them or keep its effects within existing authorization.

@@ -55,8 +55,11 @@ For each hypothesis, state a distinguishing prediction and use the cheapest
 check that can confirm or reject it. Change one relevant variable at a time
 where that supports attribution.
 
-Trace unexpected values backward through callers to their origin. Check lifecycle,
-state ownership, and boundary assumptions before adding downstream guards.
+Trace unexpected values backward through callers to their origin. When the
+impact could change the diagnosis or fix, follow them forward through storage
+and later operations to what users see and how they can recover. Distinguish
+behavior a contract protects from incidental behavior in the old implementation.
+Check lifecycle, state ownership, and boundary assumptions before adding guards.
 Use a debugger, REPL, or targeted instrumentation if the environment supports it.
 
 Record only the diagnostic data needed. Redact before logging or capturing,
